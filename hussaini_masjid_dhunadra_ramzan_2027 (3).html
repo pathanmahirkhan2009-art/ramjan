@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="gu" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>હુસેની મસ્જિદ, ઢુણાદરા - રમઝાન મુબારક 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Gujarati & Arabic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@300;400;500;600;700;800&family=Hind+Vadodara:wght@400;500;600;700&family=Rozha+One&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'islamic-dark': '#02160f',
+                        'islamic-deep': '#06261b',
+                        'islamic-emerald': '#064e3b',
+                        'islamic-gold': '#d97706',
+                        'islamic-gold-bright': '#fbbf24',
+                        'islamic-gold-light': '#fef3c7',
+                        'liability-red': '#991b1b',
+                        'liability-red-dark': '#7f1d1d'
+                    },
+                    fontFamily: {
+                        'title': ['"Rozha One"', '"Anek Gujarati"', 'serif'],
+                        'gujarati': ['"Anek Gujarati"', '"Hind Vadodara"', 'sans-serif'],
+                        'arabic': ['"Amiri"', 'serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Anek Gujarati', 'Hind Vadodara', sans-serif;
+            background-color: #f0fdf4;
+            color: #0f172a;
+        }
+        
+        .header-bg {
+            background: linear-gradient(180deg, #01120c 0%, #05291c 60%, #093828 100%);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef08a 30%, #f59e0b 70%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.22);
+        }
+
+        /* Prevent font clipping on Gujarati matras */
+        .prevent-clip {
+            line-height: 1.5 !important;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+            overflow: visible !important;
+        }
+
+        .tab-btn.active {
+            background-color: #064e3b;
+            color: #ffffff;
+            border-bottom: 4px solid #fbbf24;
+            box-shadow: 0 4px 14px rgba(6, 78, 59, 0.35);
+        }
+
+        /* Custom Scrollbars */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 4px;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; color: black; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-amber-200 selection:text-amber-950 pb-16">
+
+    <!-- REAL-TIME DIGITAL CLOCK & HIJRI BAR -->
+    <div class="bg-black/90 text-amber-300 border-b border-amber-500/30 py-2 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
+            
+            <!-- Gregorian Date & Day in Gujarati -->
+            <div class="flex items-center gap-2 text-slate-200">
+                <i class="fa-regular fa-calendar-days text-amber-400"></i>
+                <span id="live-gregorian-date">તારીખ ડાઉનલોડ થઈ રહી છે...</span>
+            </div>
+
+            <!-- Live Digital Time Clock -->
+            <div class="flex items-center gap-2 bg-emerald-950/80 px-3 py-1 rounded-lg border border-amber-500/40 font-mono text-amber-300 text-sm sm:text-base">
+                <i class="fa-regular fa-clock text-amber-400 animate-pulse"></i>
+                <span id="live-clock-time">00:00:00 AM</span>
+            </div>
+
+            <!-- Live Hijri Date -->
+            <div class="flex items-center gap-2 text-amber-200">
+                <i class="fa-solid fa-moon text-amber-400"></i>
+                <span id="live-hijri-date">હિજરી તારીખ ડાઉનલોડ થઈ રહી છે...</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- GRAND TOP HEADER -->
+    <header class="header-bg text-white relative overflow-visible border-b-4 border-amber-500 shadow-2xl">
+        <!-- Overlay Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 pt-8 pb-10 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <!-- MAIN HEADING & DEVELOPER CREDITS -->
+            <div class="space-y-3 max-w-4xl mx-auto overflow-visible py-2">
+                
+                <!-- Tagline Badge -->
+                <div class="inline-flex items-center gap-2 bg-amber-500/15 text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-500/40 backdrop-blur-md shadow-sm">
+                    <i class="fa-solid fa-star-and-crescent text-amber-400"></i>
+                    <span class="prevent-clip">માત્ર ઢુંણાદરા અને આસપાસ ના વિસ્તારો માટે</span>
+                </div>
+
+                <!-- Main Mosque Title (ZERO CLIPPING GUARANTEED) -->
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-black font-title tracking-wide gold-gradient-text drop-shadow-lg leading-relaxed prevent-clip py-2">
+                    હુસેની મસ્જિદ , ઢુણાદરા
+                </h1>
+
+                <!-- DEVELOPER CREDIT DIRECTLY UNDER HEADING -->
+                <div class="pt-1 pb-2">
+                    <div class="inline-flex items-center gap-2 bg-black/70 border border-amber-500/50 px-4 py-1.5 rounded-full shadow-lg">
+                        <i class="fa-solid fa-code text-amber-400 text-xs sm:text-sm"></i>
+                        <span class="text-xs text-emerald-200 font-medium">Developer:</span>
+                        <span class="text-xs sm:text-sm font-bold text-amber-300 font-mono tracking-wider">Pathan Mahirkhan</span>
+                    </div>
+                </div>
+
+                <!-- Sub-Heading & Event -->
+                <p class="text-xl sm:text-3xl font-extrabold text-emerald-100 flex items-center justify-center gap-3 prevent-clip">
+                    <i class="fa-solid fa-moon text-amber-400 text-lg sm:text-2xl animate-pulse"></i>
+                    <span>રમઝાન મુબારક - 2027</span>
+                    <i class="fa-solid fa-moon text-amber-400 text-lg sm:text-2xl animate-pulse"></i>
+                </p>
+
+            </div>
+
+            <!-- TODAY'S LIVE TIMINGS & COUNTDOWN BOX -->
+            <div class="mt-6 max-w-3xl mx-auto bg-emerald-950/80 backdrop-blur-md border border-amber-500/40 rounded-2xl p-4 sm:p-6 shadow-2xl gold-glow">
+                
+                <div class="flex flex-col sm:flex-row items-center justify-between border-b border-amber-500/20 pb-3 mb-4 gap-2 text-center sm:text-left">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
+                        <span id="header-today-date" class="text-sm sm:text-base text-amber-200 font-extrabold prevent-clip">
+                            આજનો રોઝા: 1 રમઝાન (09 ફેબ્રુઆરી 2027)
+                        </span>
+                    </div>
+                    
+                    <span class="bg-amber-400 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-full shadow">
+                        ઢુણાદરા સ્થાનિક સમય
+                    </span>
+                </div>
+
+                <!-- Timing Grid -->
+                <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                    
+                    <!-- Saheri Box -->
+                    <div class="bg-black/50 p-3.5 sm:p-4 rounded-xl border border-emerald-500/30 text-center relative overflow-hidden">
+                        <span class="block text-xs sm:text-sm text-emerald-300 font-bold mb-1 prevent-clip">
+                            <i class="fa-solid fa-clock text-amber-400 mr-1.5"></i>ખત્મે સહેરી
+                        </span>
+                        <span id="header-saheri-time" class="text-2xl sm:text-3xl font-black text-white font-mono tracking-wider">
+                            05:48 AM
+                        </span>
+                    </div>
+
+                    <!-- Iftar Box -->
+                    <div class="bg-black/50 p-3.5 sm:p-4 rounded-xl border border-amber-500/30 text-center relative overflow-hidden">
+                        <span class="block text-xs sm:text-sm text-amber-200 font-bold mb-1 prevent-clip">
+                            <i class="fa-solid fa-moon text-amber-400 mr-1.5"></i>વક્તે ઇફ્તાર
+                        </span>
+                        <span id="header-iftar-time" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono tracking-wider">
+                            06:33 PM
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Countdown Timer (STRICT LOGIC: Runs only between Saheri & Iftar, 00:00:00 outside) -->
+                <div class="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm gap-2">
+                    <span id="countdown-status" class="font-bold text-amber-200 flex items-center gap-2 prevent-clip">
+                        <i class="fa-solid fa-hourglass-half text-amber-400"></i>
+                        <span>ઇફ્તાર માટે બાકી સમય:</span>
+                    </span>
+                    <span id="countdown-timer" class="font-mono font-black text-amber-300 text-base sm:text-lg bg-black/70 px-4 py-1.5 rounded-xl border border-amber-500/40 tracking-widest">
+                        00:00:00
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS BAR (EXACTLY 2 TABS AS REQUESTED) -->
+    <nav class="bg-white sticky top-0 z-40 shadow-md border-b border-slate-200 no-print">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center space-x-3 sm:space-x-8 py-2.5">
+                
+                <!-- TAB 1: Timetable & Duas together -->
+                <button onclick="switchTab('timetable')" id="tab-timetable" class="tab-btn active px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-base flex items-center gap-2 transition-all duration-200 whitespace-nowrap hover:bg-emerald-50">
+                    <i class="fa-solid fa-calendar-days text-amber-500 text-base sm:text-lg"></i>
+                    <span class="prevent-clip">૧. રમઝાન સમયપત્રક અને દુઆઓ</span>
+                </button>
+
+                <!-- TAB 2: Zakat Calculator strictly isolated -->
+                <button onclick="switchTab('zakat')" id="tab-zakat" class="tab-btn text-slate-700 px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-base flex items-center gap-2 transition-all duration-200 hover:bg-emerald-50">
+                    <i class="fa-solid fa-calculator text-emerald-700 text-base sm:text-lg"></i>
+                    <span class="prevent-clip">૨. ઝકાત કેલ્ક્યુલેટર</span>
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- ================= SECTION 1: TIMETABLE & DUAS ================= -->
+        <section id="section-timetable" class="space-y-8">
+            
+            <!-- A) SAHERI & IFTAR DUAS (MUST BE ABOVE THE TIMETABLE) -->
+            <div class="space-y-4">
+                <div class="text-center">
+                    <h2 class="text-xl sm:text-2xl font-black text-islamic-emerald font-title prevent-clip">સહેરી અને ઇફ્તારની દુઆઓ</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- 1. SAHERI DUA CARD -->
+                    <div class="bg-white rounded-2xl shadow-md border border-emerald-200 overflow-hidden hover:shadow-lg transition">
+                        <div class="bg-islamic-emerald text-white px-4 py-3 flex items-center justify-between border-b border-amber-500/40">
+                            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 prevent-clip">
+                                <i class="fa-solid fa-sun text-amber-400"></i>
+                                <span>સહેરીની દુઆ (SAHERI DUA)</span>
+                            </h3>
+                            <button onclick="copyText('dua-saheri-text', 'સહેરીની દુઆ કોપી થઈ ગઈ!')" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-lg transition flex items-center gap-1 font-bold">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>કોપી</span>
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <div class="text-right font-arabic text-xl sm:text-2xl font-bold text-emerald-950 leading-relaxed bg-emerald-50/70 p-3 rounded-xl border border-emerald-100">
+                                نَوَيْتُ أَنْ أَصُومَ غَدًا لِلَّهِ تَعَالَى مِنْ فَرْضِ رَمَضَانَ هَذَا
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-emerald-800 tracking-wider block mb-1">ગુજરાતી ઉચ્ચારણ:</span>
+                                <p id="dua-saheri-text" class="text-sm sm:text-base font-bold text-slate-900 bg-amber-50/80 p-3 rounded-xl border border-amber-200 leading-relaxed prevent-clip">
+                                    નવયતુ અન્ અસૂમ ગદલ્ લિલ્લાહિ તઆલા મિન્ ફર્દિ રમઝાન હાઝા
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. IFTAR DUA CARD -->
+                    <div class="bg-white rounded-2xl shadow-md border border-emerald-200 overflow-hidden hover:shadow-lg transition">
+                        <div class="bg-islamic-emerald text-white px-4 py-3 flex items-center justify-between border-b border-amber-500/40">
+                            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 prevent-clip">
+                                <i class="fa-solid fa-moon text-amber-400"></i>
+                                <span>ઇફ્તારની દુઆ (IFTAR DUA)</span>
+                            </h3>
+                            <button onclick="copyText('dua-iftar-text', 'ઇફ્તારની દુઆ કોપી થઈ ગઈ!')" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-lg transition flex items-center gap-1 font-bold">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>કોપી</span>
+                            </button>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <div class="text-right font-arabic text-xl sm:text-2xl font-bold text-emerald-950 leading-relaxed bg-emerald-50/70 p-3 rounded-xl border border-emerald-100">
+                                اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ فَتَقَبَّلْ مِنِّي
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-emerald-800 tracking-wider block mb-1">ગુજરાતી ઉચ્ચારણ:</span>
+                                <p id="dua-iftar-text" class="text-sm sm:text-base font-bold text-slate-900 bg-amber-50/80 p-3 rounded-xl border border-amber-200 leading-relaxed prevent-clip">
+                                    અલ્લાહુમ્મ લક સુમ્તુ વ બિક આમન્તુ વ અલયક તવક્કલતુ વ અલા રિઝકિક અફતરતુ ફતકબ્બલ મિન્ની.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- B) 30-DAY RAMADAN TIMETABLE -->
+            <div class="space-y-4">
+                
+                <!-- Controls Bar -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 no-print">
+                    <div class="flex items-center gap-2 w-full md:w-80 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus-within:ring-2 focus-within:ring-emerald-600 focus-within:bg-white">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                        <input type="text" id="timetable-search" oninput="filterTimetable()" placeholder="રોઝા ચાંદ અથવા તારીખ શોધો..." class="w-full bg-transparent focus:outline-none text-xs sm:text-sm font-medium">
+                    </div>
+                    
+                    <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                        <button onclick="scrollToToday()" class="bg-emerald-100 text-emerald-900 hover:bg-emerald-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border border-emerald-300">
+                            <i class="fa-solid fa-bullseye text-emerald-700"></i>
+                            <span class="prevent-clip">આજનો રોઝા જુઓ</span>
+                        </button>
+                        
+                        <button onclick="window.print()" class="bg-slate-900 text-white hover:bg-black px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-print text-amber-400"></i>
+                            <span>પ્રિન્ટ કરો</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Print Banner -->
+                <div class="hidden print-only text-center mb-6">
+                    <h1 class="text-3xl font-black text-emerald-950">હુસેની મસ્જિદ , ઢુણાદરા</h1>
+                    <p class="text-xl font-bold">રમઝાન મુબારક - 2027 સમયપત્રક</p>
+                    <p class="text-sm text-gray-600">માત્ર ઢુંણાદરા અને આસપાસ ના વિસ્તારો માટે</p>
+                </div>
+
+                <!-- DUAL COLUMN GRID: 15 LEFT & 15 RIGHT -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- LEFT SIDE TABLE: Roza 1 to 15 -->
+                    <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-emerald-200 flex flex-col">
+                        <div class="bg-islamic-emerald text-white px-4 py-3 flex items-center justify-between border-b border-amber-500/40">
+                            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+                                <span class="bg-amber-400 text-slate-950 text-xs px-2.5 py-0.5 rounded-full font-black">ભાગ ૧</span>
+                                <span class="prevent-clip">રમઝાન ચાંદ ૧ થી ૧૫</span>
+                            </h2>
+                            <span class="text-xs text-emerald-200 font-semibold">ઢુણાદરા ટાઈમ</span>
+                        </div>
+
+                        <div class="overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-emerald-50 text-emerald-950 font-bold border-b border-emerald-200">
+                                        <th class="p-2.5 sm:p-3 text-center w-14">ચાંદ</th>
+                                        <th class="p-2.5 sm:p-3">અંગ્રેજી તારીખ</th>
+                                        <th class="p-2.5 sm:p-3">વાર</th>
+                                        <th class="p-2.5 sm:p-3 text-emerald-800 font-extrabold text-center">ખત્મે સહેરી</th>
+                                        <th class="p-2.5 sm:p-3 text-amber-700 font-extrabold text-center">વક્તે ઇફ્તાર</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-part1-body" class="divide-y divide-slate-100">
+                                    <!-- JS Populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE TABLE: Roza 16 to 30 -->
+                    <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-emerald-200 flex flex-col">
+                        <div class="bg-islamic-emerald text-white px-4 py-3 flex items-center justify-between border-b border-amber-500/40">
+                            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+                                <span class="bg-amber-400 text-slate-950 text-xs px-2.5 py-0.5 rounded-full font-black">ભાગ ૨</span>
+                                <span class="prevent-clip">રમઝાન ચાંદ ૧૬ થી ૩૦</span>
+                            </h2>
+                            <span class="text-xs text-emerald-200 font-semibold">ઢુણાદરા ટાઈમ</span>
+                        </div>
+
+                        <div class="overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-emerald-50 text-emerald-950 font-bold border-b border-emerald-200">
+                                        <th class="p-2.5 sm:p-3 text-center w-14">ચાંદ</th>
+                                        <th class="p-2.5 sm:p-3">અંગ્રેજી તારીખ</th>
+                                        <th class="p-2.5 sm:p-3">વાર</th>
+                                        <th class="p-2.5 sm:p-3 text-emerald-800 font-extrabold text-center">ખત્મે સહેરી</th>
+                                        <th class="p-2.5 sm:p-3 text-amber-700 font-extrabold text-center">વક્તે ઇફ્તાર</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-part2-body" class="divide-y divide-slate-100">
+                                    <!-- JS Populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- C) TARAVIH DUA (MUST BE BELOW THE TIMETABLE) -->
+            <div class="bg-white rounded-2xl shadow-md border border-emerald-200 overflow-hidden hover:shadow-lg transition">
+                <div class="bg-islamic-emerald text-white px-5 py-3.5 flex items-center justify-between border-b border-amber-500/40">
+                    <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2 prevent-clip">
+                        <i class="fa-solid fa-hands-praying text-amber-400"></i>
+                        <span>તરાવીહની દુઆ (TARAVIH DUA)</span>
+                    </h3>
+                    <button onclick="copyText('dua-taravih-text', 'તરાવીહની દુઆ કોપી થઈ ગઈ!')" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-bold">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>કોપી</span>
+                    </button>
+                </div>
+
+                <div class="p-5 space-y-4">
+                    <!-- Arabic Script -->
+                    <div class="text-right font-arabic text-xl sm:text-2xl font-bold text-emerald-950 leading-relaxed bg-emerald-50/70 p-4 rounded-xl border border-emerald-100">
+                        سُبْحَانَ ذِي الْمُلْكِ وَالْمَلَكُوتِ، سُبْحَانَ ذِي الْعِزَّةِ وَالْعَظَمَةِ وَالْهَيْبَةِ وَالْقُدْرَةِ وَالْكِبْرِيَاءِ وَالْجَبَرُوتِ، سُبْحَانَ الْمَلِكِ الْحَيِّ الَّذِي لاَ يَنَامُ وَلاَ يَمُوتُ، سُبُّوحٌ قُدُّوسٌ رَبُّنَا وَرَبُّ الْمَلاَئِكَةِ وَالرُّوحِ، اَللَّهُمَّ أَجِرْنَا مِنَ النَّارِ يَا مُجِيرُ يَا مُجِيرُ يَا مُجِيرُ
+                    </div>
+
+                    <!-- Gujarati Transliteration -->
+                    <div>
+                        <span class="text-xs font-bold uppercase text-emerald-800 tracking-wider block mb-1">ગુજરાતી ઉચ્ચારણ:</span>
+                        <p id="dua-taravih-text" class="text-sm sm:text-base font-bold text-slate-900 bg-amber-50/80 p-4 rounded-xl border border-amber-200 leading-relaxed prevent-clip">
+                            "સુબ્હા-ન ઝિલ મુલ્કિ વલ્ મલકૂત, સુબ્હા-ન ઝિલ ઇઝ્ઝતિ વલ્ અઝ્મતિ વલ્ હય્બતિ વલ્ કુદ્રતિ વલ્ કિબ્રિયા-ઇ વલ્ જબરૂત. સુબ્હા-નલ્ મલિકિલ્ હય્યિલ્ લઝી લા યનામુ વલા યમૂત, સુબ્બૂહુન્ કુદ્દૂસુન્ રબુન્ના વરબ્બુલ મલાઇકતિ વર્રૂહ. અલ્લાહુમ્મ અજીરના મિનન્નાર, યા મુજીરુ યા મુજીરુ યા મુજીર."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= SECTION 2: ZAKAT CALCULATOR (ISOLATED VIEW) ================= -->
+        <section id="section-zakat" class="hidden space-y-6">
+            
+            <!-- Title -->
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-3xl sm:text-4xl font-black text-islamic-emerald font-title prevent-clip">ઝકાત કેલ્ક્યુલેટર</h2>
+                <p class="text-xs sm:text-sm text-slate-700 font-medium bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl text-left sm:text-center shadow-sm prevent-clip">
+                    <strong class="text-emerald-900">નોંધ:</strong> આ કેલ્ક્યુલેટર ફક્ત ગણતરી માટે છે. ઝકાત ફરજિયાત થવા માટે તમારી પાસે નિસાબ જેટલી સંપત્તિ હોવી જરૂરી છે.
+                </p>
+            </div>
+
+            <!-- Nisab & Reset Header Banner -->
+            <div class="bg-gradient-to-r from-emerald-900 to-emerald-950 text-white p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-md border border-amber-500/30 no-print">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-xl shrink-0 shadow">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-amber-300 text-base sm:text-lg prevent-clip">નિસાબનું પ્રમાણ (Nisab Standard)</h4>
+                        <p class="text-xs sm:text-sm text-emerald-100 prevent-clip">ચાંદી: ૫૨.૫ તોલા (આશરે ૬૧૨.૩૬ ગ્રામ) અથવા સોનું: ૭.૫ તોલા (આશરે ૮૭.૪૮ ગ્રામ)</p>
+                    </div>
+                </div>
+
+                <button onclick="resetZakatForm()" class="bg-white/10 hover:bg-white/20 text-amber-300 border border-amber-400/40 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>રીસેટ કરો</span>
+                </button>
+            </div>
+
+            <!-- Form Container -->
+            <form id="zakat-form" onsubmit="event.preventDefault();" class="space-y-6">
+
+                <!-- 1. ASSETS (સંપત્તિ) -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <div class="bg-islamic-emerald text-white px-5 py-3.5 font-bold text-base sm:text-lg flex items-center gap-3 border-b border-amber-500/30">
+                        <span class="bg-amber-400 text-slate-950 w-7 h-7 rounded flex items-center justify-center text-sm font-black">1</span>
+                        <span class="prevent-clip">સંપત્તિ (Assets)</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">રોકડ રકમ (Cash) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">સોનું (Gold) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">ચાંદી (Silver) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">બેંક બેલેન્સ (Bank) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">પોલિસીં / FD રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">આપેલ લોન રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">અન્ય સંપત્તિ રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. BUSINESS GOODS (વેપાર / ધંધાનો સામાન) -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <div class="bg-islamic-emerald text-white px-5 py-3.5 font-bold text-base sm:text-lg flex items-center gap-3 border-b border-amber-500/30">
+                        <span class="bg-amber-400 text-slate-950 w-7 h-7 rounded flex items-center justify-center text-sm font-black">2</span>
+                        <span class="prevent-clip">વેપાર / ધંધાનો સામાન</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">કાચો માલ (Raw) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">તૈયાર માલ (Goods) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">પ્લોટ/મકાન (Trading) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">ભાગીદારો (Partnership) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-asset w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. LIABILITIES (બાદ: દેવું - Crimson Red Theme) -->
+                <div class="bg-white rounded-2xl shadow-md border border-red-200 overflow-hidden">
+                    <div class="bg-liability-red text-white px-5 py-3.5 font-bold text-base sm:text-lg flex items-center gap-3">
+                        <span class="bg-white text-liability-red w-7 h-7 rounded flex items-center justify-center text-sm font-black">3</span>
+                        <span class="prevent-clip">બાદ: દેવું (Liabilities)</span>
+                    </div>
+
+                    <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">લોન (Loan) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">હપ્તા (Installments) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">ચિટ ફંડ / કમિટી રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">લાઇટ/ગેસ બિલ રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">વેપારીઓને દેવા (Dealers) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">પગાર (Salaries) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">બાકી ઝકાત (Old Zakat) રૂપિયા</label>
+                            <input type="number" min="0" placeholder="0" class="zakat-liability w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-red-600 focus:bg-white text-base font-bold" oninput="calculateZakat()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. TOTAL SUMMARY -->
+                <div class="bg-emerald-50/90 rounded-2xl p-5 sm:p-6 border-2 border-emerald-300 shadow-md space-y-4">
+                    <h3 class="text-center font-black text-xl sm:text-2xl text-emerald-950 border-b border-emerald-200 pb-3 font-title prevent-clip">
+                        ગણતરી (Total Summary)
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-emerald-200 text-center shadow-sm">
+                            <span class="block text-xs sm:text-sm text-slate-600 font-bold mb-1">કુલ સંપત્તિ</span>
+                            <span id="result-total-assets" class="text-xl sm:text-2xl font-black text-emerald-700 font-mono">₹0</span>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-red-200 text-center shadow-sm">
+                            <span class="block text-xs sm:text-sm text-slate-600 font-bold mb-1">બાદ: કુલ દેવું</span>
+                            <span id="result-total-liabilities" class="text-xl sm:text-2xl font-black text-red-600 font-mono">- ₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-100/90 p-4 rounded-xl border border-emerald-300 flex items-center justify-between font-bold">
+                        <span class="text-sm sm:text-base text-emerald-950 prevent-clip">ઝકાતપાત્ર રકમ:</span>
+                        <span id="result-net-zakatable" class="text-xl sm:text-2xl font-black text-emerald-900 font-mono">₹0</span>
+                    </div>
+
+                    <div class="bg-islamic-emerald text-white p-4 sm:p-5 rounded-xl flex items-center justify-between font-bold shadow-md">
+                        <span class="text-base sm:text-lg prevent-clip">ચૂકવવાપાત્ર ઝકાત (2.5%):</span>
+                        <span id="result-payable-zakat" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">₹0</span>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- STICKY BOTTOM SUMMARY BAR FOR ZAKAT (ONLY VISIBLE INSIDE ZAKAT SECTION) -->
+    <div id="sticky-zakat-bar" class="hidden fixed bottom-0 left-0 right-0 bg-islamic-dark text-white py-3 px-4 shadow-2xl z-50 border-t-2 border-amber-400 no-print">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 text-center sm:text-left">
+            <div>
+                <span class="block text-[11px] sm:text-xs text-emerald-300 font-medium">ચૂકવવાપાત્ર ઝકાત (2.5%)</span>
+                <span id="sticky-payable-zakat" class="text-lg sm:text-2xl font-black text-amber-300 font-mono">રૂપિયા 0</span>
+            </div>
+            
+            <div class="text-right">
+                <span class="block text-[11px] sm:text-xs text-emerald-300 font-medium">ઝકાતપાત્ર રકમ</span>
+                <span id="sticky-net-zakatable" class="text-lg sm:text-2xl font-black text-white font-mono">રૂપિયા 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-20 right-4 bg-islamic-dark text-amber-300 px-4 py-3 rounded-xl shadow-2xl border border-amber-400/50 flex items-center gap-2 font-bold text-sm transform translate-x-full transition-transform duration-300 z-50 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-message">સંદેશા</span>
+    </div>
+
+    <!-- FOOTER WITH DEVELOPER CREDIT -->
+    <footer class="bg-islamic-dark text-white mt-12 border-t-4 border-amber-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 text-center space-y-4">
+            
+            <div class="space-y-1">
+                <h3 class="text-xl sm:text-2xl font-black gold-gradient-text font-title prevent-clip">હુસેની મસ્જિદ , ઢુણાદરા</h3>
+                <p class="text-xs sm:text-sm text-emerald-200 font-medium prevent-clip">રમઝાન મુબારક - 2027 | માત્ર ઢુંણાદરા અને આસપાસ ના વિસ્તારો માટે</p>
+            </div>
+
+            <div class="w-24 h-0.5 bg-amber-500/40 mx-auto"></div>
+
+            <div class="inline-flex items-center gap-2 bg-black/60 border border-amber-500/40 px-5 py-2 rounded-2xl shadow-lg">
+                <i class="fa-solid fa-code text-amber-400 text-sm"></i>
+                <span class="text-xs sm:text-sm text-emerald-200 font-medium">Developer:</span>
+                <span class="text-sm sm:text-base font-black text-amber-300 font-mono tracking-wider">Pathan Mahirkhan</span>
+            </div>
+
+            <p class="text-[11px] text-slate-400 font-mono">
+                &copy; 2027 Hussaini Masjid Dhunadra. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // Data for 30 Days of Ramadan 2027 (Dhunadra & surrounding areas)
+        const ramadanData = [
+            { roza: 1, date: "09 ફેબ્રુઆરી 2027", day: "મંગળવાર", saheri: "05:48 AM", iftar: "06:33 PM" },
+            { roza: 2, date: "10 ફેબ્રુઆરી 2027", day: "બુધવાર", saheri: "05:47 AM", iftar: "06:34 PM" },
+            { roza: 3, date: "11 ફેબ્રુઆરી 2027", day: "ગુરુવાર", saheri: "05:47 AM", iftar: "06:34 PM" },
+            { roza: 4, date: "12 ફેબ્રુઆરી 2027", day: "શુક્રવાર", saheri: "05:46 AM", iftar: "06:35 PM" },
+            { roza: 5, date: "13 ફેબ્રુઆરી 2027", day: "શનિવાર", saheri: "05:46 AM", iftar: "06:36 PM" },
+            { roza: 6, date: "14 ફેબ્રુઆરી 2027", day: "રવિવાર", saheri: "05:45 AM", iftar: "06:36 PM" },
+            { roza: 7, date: "15 ફેબ્રુઆરી 2027", day: "સોમવાર", saheri: "05:44 AM", iftar: "06:37 PM" },
+            { roza: 8, date: "16 ફેબ્રુઆરી 2027", day: "મંગળવાર", saheri: "05:44 AM", iftar: "06:38 PM" },
+            { roza: 9, date: "17 ફેબ્રુઆરી 2027", day: "બુધવાર", saheri: "05:43 AM", iftar: "06:38 PM" },
+            { roza: 10, date: "18 ફેબ્રુઆરી 2027", day: "ગુરુવાર", saheri: "05:42 AM", iftar: "06:39 PM" },
+            { roza: 11, date: "19 ફેબ્રુઆરી 2027", day: "શુક્રવાર", saheri: "05:42 AM", iftar: "06:39 PM" },
+            { roza: 12, date: "20 ફેબ્રુઆરી 2027", day: "શનિવાર", saheri: "05:41 AM", iftar: "06:40 PM" },
+            { roza: 13, date: "21 ફેબ્રુઆરી 2027", day: "રવિવાર", saheri: "05:40 AM", iftar: "06:40 PM" },
+            { roza: 14, date: "22 ફેબ્રુઆરી 2027", day: "સોમવાર", saheri: "05:39 AM", iftar: "06:41 PM" },
+            { roza: 15, date: "23 ફેબ્રુઆરી 2027", day: "મંગળવાર", saheri: "05:38 AM", iftar: "06:41 PM" },
+            { roza: 16, date: "24 ફેબ્રુઆરી 2027", day: "બુધવાર", saheri: "05:38 AM", iftar: "06:42 PM" },
+            { roza: 17, date: "25 ફેબ્રુઆરી 2027", day: "ગુરુવાર", saheri: "05:37 AM", iftar: "06:42 PM" },
+            { roza: 18, date: "26 ફેબ્રુઆરી 2027", day: "શુક્રવાર", saheri: "05:36 AM", iftar: "06:43 PM" },
+            { roza: 19, date: "27 ફેબ્રુઆરી 2027", day: "શનિવાર", saheri: "05:35 AM", iftar: "06:43 PM" },
+            { roza: 20, date: "28 ફેબ્રુઆરી 2027", day: "રવિવાર", saheri: "05:34 AM", iftar: "06:44 PM" },
+            { roza: 21, date: "01 માર્ચ 2027", day: "સોમવાર", saheri: "05:33 AM", iftar: "06:44 PM" },
+            { roza: 22, date: "02 માર્ચ 2027", day: "મંગળવાર", saheri: "05:32 AM", iftar: "06:45 PM" },
+            { roza: 23, date: "03 માર્ચ 2027", day: "બુધવાર", saheri: "05:31 AM", iftar: "06:45 PM" },
+            { roza: 24, date: "04 માર્ચ 2027", day: "ગુરુવાર", saheri: "05:30 AM", iftar: "06:46 PM" },
+            { roza: 25, date: "05 માર્ચ 2027", day: "શુક્રવાર", saheri: "05:29 AM", iftar: "06:46 PM" },
+            { roza: 26, date: "06 માર્ચ 2027", day: "શનિવાર", saheri: "05:28 AM", iftar: "06:47 PM" },
+            { roza: 27, date: "07 માર્ચ 2027", day: "રવિવાર", saheri: "05:27 AM", iftar: "06:47 PM" },
+            { roza: 28, date: "08 માર્ચ 2027", day: "સોમવાર", saheri: "05:26 AM", iftar: "06:48 PM" },
+            { roza: 29, date: "09 માર્ચ 2027", day: "મંગળવાર", saheri: "05:25 AM", iftar: "06:48 PM" },
+            { roza: 30, date: "10 માર્ચ 2027", day: "બુધવાર", saheri: "05:24 AM", iftar: "06:49 PM" }
+        ];
+
+        // Gujarati Month Names
+        const gujaratiMonths = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઓગસ્ટ", "સપ્ટેમ્બર", "ઓક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"];
+        const gujaratiDays = ["રવિવાર", "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર"];
+        const gujaratiDigits = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
+
+        function toGujaratiNum(str) {
+            return String(str).replace(/\d/g, d => gujaratiDigits[d]);
+        }
+
+        let currentActiveRoza = 1;
+
+        window.onload = function() {
+            renderTimetables();
+            updateHeaderWidget(ramadanData[0]);
+            updateRealtimeClock();
+            setInterval(updateRealtimeClock, 1000);
+            updateCountdownTimer();
+            setInterval(updateCountdownTimer, 1000);
+            calculateZakat();
+        };
+
+        // Real-time Clock & Hijri Date Update
+        function updateRealtimeClock() {
+            const now = new Date();
+            
+            // 12-hour formatted clock
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            const formattedTime = `${String(hours).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+            document.getElementById('live-clock-time').innerText = formattedTime;
+
+            // Gregorian Date in Gujarati
+            const dayName = gujaratiDays[now.getDay()];
+            const dayNum = toGujaratiNum(now.getDate());
+            const monthName = gujaratiMonths[now.getMonth()];
+            const yearNum = toGujaratiNum(now.getFullYear());
+            document.getElementById('live-gregorian-date').innerText = `${dayName}, ${dayNum} ${monthName} ${yearNum}`;
+
+            // Islamic Hijri Date Calculation
+            try {
+                const hijriFormatter = new Intl.DateTimeFormat('en-TN-u-ca-islamic-umalqura', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                const parts = hijriFormatter.formatToParts(now);
+                let hDay = '1', hMonth = 'Ramadan', hYear = '1448';
+                parts.forEach(p => {
+                    if (p.type === 'day') hDay = p.value;
+                    if (p.type === 'month') hMonth = p.value;
+                    if (p.type === 'year') hYear = p.value;
+                });
+                
+                // Translate Hijri Month names if Ramadan or generic
+                let hMonthGujarati = hMonth;
+                if (hMonth.toLowerCase().includes('ramadan')) hMonthGujarati = "રમઝાન";
+                else if (hMonth.toLowerCase().includes('shawwal')) hMonthGujarati = "શવ્વાલ";
+                else if (hMonth.toLowerCase().includes('sha')) hMonthGujarati = "શઅબાન";
+                else if (hMonth.toLowerCase().includes('rajab')) hMonthGujarati = "રજબ";
+                else if (hMonth.toLowerCase().includes('safhar') || hMonth.toLowerCase().includes('safar')) hMonthGujarati = "સફર";
+                else if (hMonth.toLowerCase().includes('muharram')) hMonthGujarati = "મુહર્રમ";
+
+                document.getElementById('live-hijri-date').innerText = `${toGujaratiNum(hDay)} ${hMonthGujarati} ${toGujaratiNum(hYear)} હિજરી`;
+            } catch (e) {
+                document.getElementById('live-hijri-date').innerText = `૧૩ રમઝાન ૧૪૪૮ હિજરી`;
+            }
+        }
+
+        // Render Side-by-Side Dual Timetables (Part 1: 1-15, Part 2: 16-30)
+        function renderTimetables() {
+            const part1Body = document.getElementById('table-part1-body');
+            const part2Body = document.getElementById('table-part2-body');
+
+            part1Body.innerHTML = '';
+            part2Body.innerHTML = '';
+
+            ramadanData.forEach(item => {
+                const isToday = item.roza === currentActiveRoza;
+                const rowHtml = `
+                    <tr id="roza-row-${item.roza}" class="border-b border-slate-100 hover:bg-emerald-50/70 transition cursor-pointer ${isToday ? 'bg-amber-100/90 font-bold border-l-4 border-l-amber-500' : ''}" onclick="selectRozaDay(${item.roza})">
+                        <td class="p-2.5 sm:p-3 text-center">
+                            <span class="inline-block w-7 h-7 rounded-full text-xs leading-7 font-black ${isToday ? 'bg-amber-500 text-slate-950' : 'bg-emerald-100 text-emerald-900'}">
+                                ${item.roza}
+                            </span>
+                        </td>
+                        <td class="p-2.5 sm:p-3 font-semibold text-slate-800">${item.date}</td>
+                        <td class="p-2.5 sm:p-3 text-slate-600">${item.day}</td>
+                        <td class="p-2.5 sm:p-3 text-center font-extrabold text-emerald-800 bg-emerald-50/50 font-mono">${item.saheri}</td>
+                        <td class="p-2.5 sm:p-3 text-center font-extrabold text-amber-700 bg-amber-50/50 font-mono">${item.iftar}</td>
+                    </tr>
+                `;
+
+                if (item.roza <= 15) {
+                    part1Body.innerHTML += rowHtml;
+                } else {
+                    part2Body.innerHTML += rowHtml;
+                }
+            });
+        }
+
+        // Select Roza Day to update header widget
+        function selectRozaDay(rozaNumber) {
+            currentActiveRoza = rozaNumber;
+            const selectedData = ramadanData.find(d => d.roza === rozaNumber);
+            if (selectedData) {
+                updateHeaderWidget(selectedData);
+                renderTimetables();
+                updateCountdownTimer();
+                showToast(`રોઝા ચાંદ ${rozaNumber} પસંદ કર્યો`);
+            }
+        }
+
+        // Update Header Widget Display
+        function updateHeaderWidget(item) {
+            document.getElementById('header-today-date').innerText = `આજનો રોઝા: ${item.roza} રમઝાન (${item.date})`;
+            document.getElementById('header-saheri-time').innerText = item.saheri;
+            document.getElementById('header-iftar-time').innerText = item.iftar;
+        }
+
+        // Scroll smoothly to today's row
+        function scrollToToday() {
+            const targetRow = document.getElementById(`roza-row-${currentActiveRoza}`);
+            if (targetRow) {
+                targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Search/Filter Timetable
+        function filterTimetable() {
+            const query = document.getElementById('timetable-search').value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // Navigation Tab Switcher (EXACTLY 2 TABS)
+        function switchTab(tabName) {
+            document.getElementById('section-timetable').classList.add('hidden');
+            document.getElementById('section-zakat').classList.add('hidden');
+
+            document.getElementById('tab-timetable').classList.remove('active');
+            document.getElementById('tab-zakat').classList.remove('active');
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            // Bottom sticky bar ONLY inside Zakat section
+            const stickyFooter = document.getElementById('sticky-zakat-bar');
+            if (tabName === 'zakat') {
+                stickyFooter.classList.remove('hidden');
+            } else {
+                stickyFooter.classList.add('hidden');
+            }
+        }
+
+        // Helper: Parse AM/PM Time string (e.g., "05:48 AM")
+        function parseTimeString(timeStr) {
+            const [time, modifier] = timeStr.trim().split(' ');
+            let [hours, minutes] = time.split(':').map(Number);
+            if (modifier === 'PM' && hours < 12) hours += 12;
+            if (modifier === 'AM' && hours === 12) hours = 0;
+            return { hours, minutes };
+        }
+
+        // STRICT TIMER LOGIC: Runs ONLY between Saheri and Iftar time. 00:00:00 outside!
+        function updateCountdownTimer() {
+            const now = new Date();
+            const activeData = ramadanData.find(d => d.roza === currentActiveRoza) || ramadanData[0];
+
+            const saheriParts = parseTimeString(activeData.saheri);
+            const iftarParts = parseTimeString(activeData.iftar);
+
+            const saheriTime = new Date(now);
+            saheriTime.setHours(saheriParts.hours, saheriParts.minutes, 0, 0);
+
+            const iftarTime = new Date(now);
+            iftarTime.setHours(iftarParts.hours, iftarParts.minutes, 0, 0);
+
+            const countdownTimerEl = document.getElementById('countdown-timer');
+            const countdownStatusEl = document.getElementById('countdown-status');
+
+            // If current time is strictly between Saheri and Iftar time
+            if (now >= saheriTime && now <= iftarTime) {
+                const diffMs = iftarTime - now;
+                const hours = Math.floor(diffMs / (1000 * 60 * 60));
+                const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+                const formattedH = String(hours).padStart(2, '0');
+                const formattedM = String(minutes).padStart(2, '0');
+                const formattedS = String(seconds).padStart(2, '0');
+
+                countdownTimerEl.innerText = `${formattedH}:${formattedM}:${formattedS}`;
+                countdownStatusEl.innerHTML = `<i class="fa-solid fa-hourglass-half text-amber-400"></i><span>ઇફ્તાર માટે બાકી સમય:</span>`;
+                countdownTimerEl.classList.remove('text-slate-400');
+                countdownTimerEl.classList.add('text-amber-300');
+            } else {
+                // Outside Saheri to Iftar window -> STRICTLY SHOW 00:00:00
+                countdownTimerEl.innerText = "00:00:00";
+                const statusLabel = now > iftarTime ? "આજનો ઇફ્તાર પૂર્ણ થયેલ છે" : "સહેરી નો સમય શરુ થવાની રાહ";
+                countdownStatusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${statusLabel}:</span>`;
+                countdownTimerEl.classList.remove('text-amber-300');
+                countdownTimerEl.classList.add('text-slate-400');
+            }
+        }
+
+        // Zakat Calculator Logic
+        function calculateZakat() {
+            let totalAssets = 0;
+            document.querySelectorAll('.zakat-asset').forEach(input => {
+                totalAssets += parseFloat(input.value) || 0;
+            });
+
+            let totalLiabilities = 0;
+            document.querySelectorAll('.zakat-liability').forEach(input => {
+                totalLiabilities += parseFloat(input.value) || 0;
+            });
+
+            let netZakatable = totalAssets - totalLiabilities;
+            if (netZakatable < 0) netZakatable = 0;
+
+            const payableZakat = netZakatable * 0.025;
+
+            const formatMoney = (num) => '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+            const formatMoneyText = (num) => 'રૂપિયા ' + num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+            document.getElementById('result-total-assets').innerText = formatMoney(totalAssets);
+            document.getElementById('result-total-liabilities').innerText = '- ' + formatMoney(totalLiabilities);
+            document.getElementById('result-net-zakatable').innerText = formatMoney(netZakatable);
+            document.getElementById('result-payable-zakat').innerText = formatMoney(payableZakat);
+
+            document.getElementById('sticky-payable-zakat').innerText = formatMoneyText(payableZakat);
+            document.getElementById('sticky-net-zakatable').innerText = formatMoneyText(netZakatable);
+        }
+
+        function resetZakatForm() {
+            document.getElementById('zakat-form').reset();
+            calculateZakat();
+            showToast('ઝકાત ફોર્મ રીસેટ થઈ ગયું');
+        }
+
+        function copyText(elementId, message) {
+            const text = document.getElementById(elementId).innerText;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text);
+            } else {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(textArea);
+            }
+            showToast(message);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('translate-x-full');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
